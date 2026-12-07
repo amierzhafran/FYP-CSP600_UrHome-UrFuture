@@ -1,0 +1,28 @@
+ .container-fluid.ez_container {
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+  }
+  
+  .title_01 {
+    
+  }
+  
+  .numbered-list {
+    list-style-type: decimal;
+    padding-left: 1rem;
+  }
+  
+  .numbered-list li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .img-fluid {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  @media (max-width: 767.98px) {
+    .flex-md-row {
+      flex-direction: column !important;
+    }
+  }

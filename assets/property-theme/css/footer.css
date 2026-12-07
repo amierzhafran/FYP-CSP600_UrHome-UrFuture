@@ -1,0 +1,161 @@
+.form-container {
+}
+.form-control {
+	background-color: transparent;
+	border: none;
+	border-bottom: 1px solid #b3b3b3;
+	color: black;
+	border-radius: 0;
+}
+.form-control:focus {
+	background-color: transparent;
+	box-shadow: none;
+	border-color: #b3b3b3;
+	color: black;
+}
+.form-control::placeholder {
+	color: #b3b3b3;
+	opacity: 1;
+}
+
+.form-label {
+	color: #d7c4a3;
+}
+.btn-submit {
+	background-color: var(--button-color);
+	color: var(--brand-color01);
+	font-family: Poppins;
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 24px;
+	text-align: center;
+	padding: 8px 15px;
+	border-radius: 0;
+}
+.btn-submit:hover {
+	background-color: var(--button-color);
+	border-bottom: solid 0px var(--brand-color02);
+	background-color: var(--red-color);
+	color: #ffffff;
+}
+.form-check-input {
+	border-color: #d7c4a3;
+	color: var(--hover-color);
+}
+.form-check-label {
+	color: var(--brand-color);
+}
+
+.footer_text {
+	font-family: Nunito;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5rem;
+	text-align: center;
+	color: #000;
+}
+
+a.footer_link {
+	font-family: Nunito;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5rem;
+	text-align: center;
+	color: #000;
+}
+
+a.footer_link:hover {
+	color: var(--brand-color01);
+}
+
+.footer_text_sm {
+	font-family: Nunito;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.1rem;
+	text-align: center;
+	color: #000;
+}
+
+.ez_button_footer {
+	width: 160px;
+	height: 45px;
+	background-color: #ffffff00;
+	box-shadow: 0px 1px 4px 0px #00000040;
+	border: 1px solid var(--orange-color);
+}
+
+.ez_button_footer button {
+	background-color: var(--button-color);
+	color: var(--brand-color01);
+	font-family: Poppins;
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 24px;
+	text-align: center;
+	padding: 8px 15px;
+}
+.ez_button_footer button:hover {
+	background-color: var(--button-color);
+	border-bottom: solid 2px var(--brand-color02);
+}
+
+#backToTopBtn {
+	display: none; /* Hidden by default */
+	position: fixed; /* Fixed/sticky position */
+	bottom: 20px; /* Place the button at the bottom of the page */
+	right: 10px; /* Place the button 30px from the right */
+	z-index: 99; /* Make sure it does not overlap */
+	border: none; /* Remove borders */
+	outline: none; /* Remove outline */
+	background-color: #000;
+	color: white; /* Text color */
+	cursor: pointer; /* Add a mouse pointer on hover */
+	padding: 0px 0px 2px 0px;
+	width: 40px;
+	height: 40px;
+	border-radius: 30px; /* Rounded corners */
+}
+#backToTopBtn:hover {
+	background-color: #555; /* Add a dark-grey background on hover */
+}
+
+a.whatsappBtn {
+	position: fixed; /* Fixed/sticky position */
+	bottom: 20px; /* Place the button at the bottom of the page */
+	right: 55px; /* Place the button 30px from the right */
+	z-index: 99; /* Make sure it does not overlap */
+	border: none; /* Remove borders */
+	outline: none; /* Remove outline */
+	background-color: #000;
+	color: white; /* Text color */
+	cursor: pointer; /* Add a mouse pointer on hover */
+	padding: 0px 0px 2px 8px;
+	font-size: 1.5rem;
+	width: 40px;
+	height: 40px;
+	border-radius: 30px; /* Rounded corners */
+}
+a.whatsappBtn:hover {
+	background-color: #555; /* Add a dark-grey background on hover */
+}
+
+.form-control-select {
+	background-color: transparent;
+	border: none;
+	border-bottom: 1px solid #b3b3b3;
+	color: #b3b3b3; /* Initial color (grey) */
+	border-radius: 0;
+}
+
+.form-control-select:focus {
+	background-color: transparent;
+	box-shadow: none;
+	border-color: #b3b3b3;
+	color: black; /* Color while focused */
+}
+
+/* Only grey the placeholder */
+.form-control-select option.greyed-select {
+	color: #b3b3b3;
+}

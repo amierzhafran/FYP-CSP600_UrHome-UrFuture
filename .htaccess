@@ -1,0 +1,23 @@
+# UrHome UrFuture on XAMPP (http://localhost/urhome/)
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /urhome/
+  # Old .html links (bookmarks, saved notifications) open the new .php page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} ^(.+)\.html$
+  RewriteCond %1.php -f
+  RewriteRule ^(.+)\.html$ $1.php [R=301,L,QSA]
+</IfModule>
+
+# Backups and the SQL file are not for the web
+RedirectMatch 403 ^/urhome/(_backup|_unused_images|database|includes)(/|$)
+
+# Always check for a newer CSS / JS file, so design changes show without a hard refresh
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

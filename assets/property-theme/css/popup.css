@@ -1,0 +1,142 @@
+.modal-content {
+	color: white;
+	background: linear-gradient(
+		109.6deg,
+		rgb(36, 45, 57) 11.2%,
+		rgb(16, 37, 60) 51.2%,
+		rgb(0, 0, 0) 98.6%
+	);
+	padding: 2em;
+	align-items: center;
+	border: none;
+	font-family: 'Poppins', sans-serif;
+	opacity: 0.95;
+}
+
+.modal-header {
+	border-bottom: none;
+}
+
+.modal-header h5 {
+	font-size: 2em;
+	text-align: center;
+}
+
+.modal-body {
+	font-style: italic;
+	text-align: center;
+}
+
+.modal-footer {
+	border-top: none;
+	padding: 2em 1em 0 1em;
+}
+
+.modal-footer button {
+	padding: 0.5em 5em;
+	background: transparent;
+}
+
+.modal-footer button:hover {
+	background: #27379d;
+	color: white;
+	border-color: black;
+}
+
+
+/* grand opening popup */
+.popup-container {
+	display: flex;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	justify-content: center;
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0.795);
+	z-index: 9999;
+}
+
+.popup-content {
+	position: relative;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	border-radius: 10px;
+	margin: 0 auto;
+}
+
+
+@media (min-width: 768px) and (max-width: 1199px) { 
+	.popup-content {
+		max-width: 100%;
+	}
+}
+
+@media only screen and (min-width: 1200px) { 
+	.popup-content {
+		max-width: 90%;
+	}
+}
+
+.popup-image {
+    cursor: pointer;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .popup-image.mobile_only {
+        display: block;
+		max-width: 280px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) { 
+	.popup-image.desktop_only {
+        display: block;
+		max-width: 700px;
+    }
+}
+
+@media only screen and (min-width: 1200px) { 
+	.popup-image.desktop_only {
+        display: block;
+		max-width: 1000px;
+    }
+}
+
+/* @media (min-width: 769px) {
+    .popup-image.desktop_only {
+        display: block;
+    }
+} */
+
+.btn-close {
+	position: absolute;
+	top: 0px;
+	right: -30px;
+	background: transparent;
+	border: none;
+	font-size: 1.5rem;
+	color: white !important;
+	cursor: pointer;
+}
+
+@media (min-width: 769px) {
+	.btn-close {
+		top: 0px;
+	}
+}
+
+/* @media (min-width: 768px) and (max-width: 1199px) { 
+	.btn-close{
+		right: -110px;
+	}
+}	 */
+
+body.no-scroll {
+	overflow: hidden;
+}

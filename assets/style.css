@@ -9157,3 +9157,10 @@ body.myra-park-page .ara-plan-arrow:hover { background: rgba(255, 255, 255, 0.6)
 }
 /* Section titles: the yellow line sits right under its heading */
 .title_02 + span { display: block; }
+
+/* ===== MOBILE SIDE-NAV ACCOUNT LINKS (Log in / Sign up / Log out) ===== */
+.side-nav-menu li[data-urh-added] .side-auth { margin-top: 2px; }
+.side-nav-menu li[data-urh-added]:has(.side-auth):not(:has(.side-auth--signup)) { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.08); }
+.side-nav-menu .side-auth--signup { background: var(--color-primary, #7a1f2b); color: #fff !important; justify-content: flex-start; }
+.side-nav-menu .side-auth--signup i { color: #fff !important; }
+.side-nav-menu .side-auth--signup:hover { filter: brightness(1.08); background: var(--color-primary, #7a1f2b); }

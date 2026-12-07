@@ -364,10 +364,16 @@
       });
       document.querySelectorAll(".side-nav-menu").forEach(function (menu) {
         if (menu.querySelector("[data-urh-added]")) return;
-        var li = document.createElement("li");
-        li.setAttribute("data-urh-added", "");
-        li.innerHTML = '<a href="' + URH.url("make-booking.php") + '" class="side-link"><i class="fas fa-calendar-check"></i> <span>Make a Booking</span></a>';
-        menu.appendChild(li);
+        [
+          ["make-booking.php", "fas fa-calendar-check", "Make a Booking", ""],
+          ["login.php", "fas fa-right-to-bracket", "Log in", " side-auth"],
+          ["signup.php", "fas fa-user-plus", "Sign up", " side-auth side-auth--signup"]
+        ].forEach(function (item) {
+          var li = document.createElement("li");
+          li.setAttribute("data-urh-added", "");
+          li.innerHTML = '<a href="' + URH.url(item[0]) + '" class="side-link' + item[3] + '"><i class="' + item[1] + '"></i> <span>' + item[2] + "</span></a>";
+          menu.appendChild(li);
+        });
       });
       return;
     }
@@ -412,6 +418,10 @@
         li.innerHTML = '<a href="' + URH.url(item[0]) + '" class="side-link"><i class="' + item[1] + '"></i> <span>' + item[2] + "</span></a>";
         menu.appendChild(li);
       });
+      var out = document.createElement("li");
+      out.setAttribute("data-urh-added", "");
+      out.innerHTML = '<a href="#" class="side-link side-auth" data-urh-logout><i class="fas fa-arrow-right-from-bracket"></i> <span>Log out</span></a>';
+      menu.appendChild(out);
     });
   }
 

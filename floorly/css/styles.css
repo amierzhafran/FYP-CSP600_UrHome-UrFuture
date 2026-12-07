@@ -486,3 +486,29 @@ kbd{display:inline-block;min-width:1.6em;padding:.1em .45em;border:1px solid var
   .fl-home .site-nav { display: none; }
 }
 .site-header .header-row > .btn-primary, .site-header .urh-back, .site-header .urh-user { white-space: nowrap; }
+
+/* =====================================================================
+   PHONE LAYOUT for the editor (UrHome) — tools become a bottom tab bar,
+   panels open as a bottom sheet and the canvas stays visible
+   ===================================================================== */
+@media (max-width:640px){
+  .editor-page .toolbar{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;flex-direction:row;justify-content:space-around;gap:0;padding:4px 6px}
+  .editor-page .toolbar hr{display:none}
+  .editor-page .toolbar button{width:auto;flex:1 1 0;max-width:84px;height:52px}
+  .editor-page .side-panel,.editor-page .side-panel.wide{left:8px;right:8px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;height:min(58%,520px);border-radius:1.1rem 1.1rem 1rem 1rem}
+  .editor-page .side-panel::before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--border);z-index:2;pointer-events:none}
+  .editor-page .level-bar{top:auto;left:8px;right:8px;transform:none;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom));font-size:.75rem}
+  .editor-page .zoom-ctl,.editor-page .iso-controls{right:8px;bottom:calc(128px + env(safe-area-inset-bottom))}
+  .editor-page .lot-badge{top:10px;bottom:auto;left:8px;right:8px;transform:none;width:auto;max-width:none;font-size:.72rem;padding:.35rem .4rem .35rem .75rem}
+  .editor-page .lot-badge button{padding:.3rem .7rem;font-size:.72rem}
+  .editor-page .hint{top:62px;bottom:auto;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);white-space:normal;text-align:center}
+  .editor-page .three .cam-seg{top:62px}
+  .editor-page .stick{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .editor-page .iso-hint{bottom:calc(132px + env(safe-area-inset-bottom));left:8px}
+  .editor-page .empty-card{max-width:calc(100% - 48px)}
+}
+@media (max-width:640px){
+  .toasts{left:8px;right:8px;top:62px;bottom:auto}
+  .toast{max-width:none}
+  .editor-page .three .iso-hint{left:50%;transform:translateX(-50%);top:112px;bottom:auto;white-space:nowrap;font-size:.7rem}
+}

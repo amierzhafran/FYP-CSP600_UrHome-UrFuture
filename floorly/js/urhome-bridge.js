@@ -150,7 +150,22 @@
       "#urhSendModal .done .tick{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--primary-strong);font-size:28px}",
       "@media(max-width:1500px){.editor-page .urh-back span{display:none}}",
       "@media(max-width:1100px){.editor-page .urh-send span,.editor-page .saved{display:none}}",
-      "@media(max-width:900px){.editor-page .urh-user span{display:none}.editor-page .urh-user{padding:4px}}"
+      ".urh-user.is-signup{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}",
+      ".urh-user.is-signup:hover{background:var(--primary-strong,var(--primary));opacity:.92}",
+      "@media(max-width:900px){.editor-page .urh-user:not(.is-guest) span{display:none}.editor-page .urh-user:not(.is-guest){padding:4px}.editor-page .urh-user.is-guest{padding:5px 10px;font-size:12px}}",
+      "@media(max-width:640px){.site-header .urh-user.is-guest{padding:6px 11px;font-size:12.5px}.site-header .header-row{gap:.5rem}}",
+      "@media(max-width:430px){.editor-page .urh-user.is-guest{padding:4px 8px;font-size:11.5px}.editor-page .topbar .urh-user.is-signup{display:none}}",
+      ".urh-more{display:none}",
+      "@media(max-width:640px){.editor-page .urh-more{display:grid;place-items:center;flex:none}}",
+      ".urh-menu{position:fixed;top:58px;right:8px;z-index:90;width:min(280px,calc(100vw - 16px));display:grid;gap:2px;padding:8px;border:1px solid var(--border);border-radius:1rem;background:var(--background);box-shadow:var(--shadow-float-value);font:600 14px/1.3 \"Figtree\",sans-serif}",
+      ".urh-menu[hidden]{display:none}",
+      ".urh-mi{display:block;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:.7rem;background:none;color:var(--foreground);font:inherit;text-decoration:none;cursor:pointer}",
+      ".urh-mi:hover,.urh-mi:active{background:var(--muted)}",
+      ".urh-mi.em{background:var(--primary);color:var(--primary-foreground);text-align:center}",
+      ".urh-mlabel{display:grid;gap:4px;padding:6px 8px 10px;font-size:11px;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}",
+      ".urh-mname{font:600 14px \"Figtree\",sans-serif;text-transform:none;letter-spacing:0;padding:8px 10px;border:1px solid var(--border);border-radius:.6rem;color:var(--foreground);background:var(--background)}",
+      ".urh-msep{padding:10px 12px 4px;font-size:11px;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;border-top:1px solid var(--border);margin-top:6px}",
+      ".urh-sheet-x{position:absolute;top:8px;right:8px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:var(--muted);color:var(--foreground);font:400 22px/1 sans-serif;cursor:pointer}"
     ].join("\n");
     var style = document.createElement("style");
     style.id = "urhBridgeStyles";
@@ -270,6 +285,11 @@
     return urhome("login.php?next=" + encodeURIComponent(here));
   }
 
+  function signupHref() {
+    var here = /editor\.(php|html)/.test(window.location.pathname) ? "floorly/editor.php" : "floorly/index.php";
+    return urhome("signup.php?next=" + encodeURIComponent(here));
+  }
+
   function addUserChip(user) {
     var chip = document.createElement("a");
     if (user) {
@@ -284,14 +304,24 @@
       chip.innerHTML = "<span>Log in</span>";
       chip.title = "Log in to UrHome UrFuture to send your design to a designer";
     }
+    var chips = [chip];
+    if (!user) {
+      var join = document.createElement("a");
+      join.className = "urh-user is-guest is-signup";
+      join.href = signupHref();
+      join.innerHTML = "<span>Sign up</span>";
+      join.title = "Create a UrHome UrFuture account";
+      chips.push(join);
+    }
     var headerRow = document.querySelector(".site-header .header-row");
     if (headerRow && !headerRow.querySelector(".urh-user")) {
       var back = headerRow.querySelector(".urh-back");
-      headerRow.insertBefore(chip, back ? back.nextSibling : null);
+      var at = back ? back.nextSibling : null;
+      chips.forEach(function (c) { headerRow.insertBefore(c, at); });
       return;
     }
     var right = document.querySelector(".editor-page .topbar .right");
-    if (right && !right.querySelector(".urh-user")) right.appendChild(chip);
+    if (right && !right.querySelector(".urh-user")) chips.forEach(function (c) { right.insertBefore(c, right.querySelector(".urh-more")); });
   }
 
   function today() { return new Date().toISOString().slice(0, 10); }
@@ -478,12 +508,90 @@
     right.insertBefore(b, newBtn || null);
   }
 
+  /* ---- Phone: a "More" menu for the buttons that don't fit, and a close button on panels ---- */
+  function addPhoneMenu() {
+    var right = document.querySelector(".editor-page .topbar .right");
+    if (!right || right.querySelector(".urh-more")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "icon-btn urh-more";
+    btn.setAttribute("aria-label", "More options");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+    right.appendChild(btn);
+    var menu = document.createElement("div");
+    menu.className = "urh-menu";
+    menu.hidden = true;
+    document.body.appendChild(menu);
+
+    function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    function open() {
+      var nameBox = document.getElementById("projectName");
+      var chips = [].slice.call(document.querySelectorAll(".editor-page .topbar .urh-user"));
+      var acct = chips.map(function (c) {
+        var t = c.classList.contains("is-guest") ? c.textContent.trim() : "My account (" + c.querySelector("span").firstChild.textContent + ")";
+        return '<a class="urh-mi' + (c.classList.contains("is-signup") ? " em" : "") + '" href="' + esc(c.href) + '">' + esc(t) + "</a>";
+      }).join("");
+      menu.innerHTML =
+        (nameBox ? '<label class="urh-mlabel">Project name<input type="text" class="urh-mname" value="' + esc(nameBox.value) + '"></label>' : "") +
+        '<button type="button" class="urh-mi em" data-m="send">Send to designer</button>' +
+        '<button type="button" class="urh-mi" data-m="new">New project</button>' +
+        '<a class="urh-mi" href="' + esc(urhome("make-booking.php")) + '">&larr; Back to UrHome UrFuture</a>' +
+        (acct ? '<div class="urh-msep">Account</div>' + acct : "");
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      var nm = menu.querySelector(".urh-mname");
+      if (nm) nm.addEventListener("input", function () {
+        nameBox.value = nm.value;
+        nameBox.dispatchEvent(new Event("input", { bubbles: true }));
+        nameBox.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (menu.hidden) open(); else close(); });
+    menu.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-m]");
+      if (!b) return;
+      close();
+      if (b.dataset.m === "send") openSend();
+      else if (b.dataset.m === "new") { var n = document.getElementById("newBtn"); if (n) n.click(); }
+    });
+    document.addEventListener("pointerdown", function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(); });
+    window.addEventListener("resize", close);
+
+    // Panels on a phone: always give them a close button
+    var panel = document.getElementById("panel");
+    if (panel) {
+      var addX = function () {
+        if (panel.hidden || window.innerWidth > 640 || panel.querySelector('[data-action="close-panel"]')) return;
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "urh-sheet-x";
+        x.setAttribute("data-action", "close-panel");
+        x.setAttribute("aria-label", "Close panel");
+        x.innerHTML = "&times;";
+        panel.appendChild(x);
+      };
+      new MutationObserver(addX).observe(panel, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+      // picking a template on a phone: close the sheet so the plan can be seen
+      panel.addEventListener("click", function (e) {
+        if (window.innerWidth > 640 || !e.target.closest('[data-action="template"]')) return;
+        setTimeout(function () {
+          var x = panel.hidden ? null : panel.querySelector('[data-action="close-panel"]');
+          if (x) x.click();
+          setTimeout(function () { var f = document.getElementById("zoomFit"); if (f) f.click(); }, 80);
+        }, 60);
+      });
+      addX();
+    }
+  }
+
   function init() {
     injectStyles();
     addBrandLabel();
     addBackButton();
     addPreviewPill();
     addSendButton();
+    addPhoneMenu();
     loadDb().then(function (db) { addUserChip(currentUser(db)); });
   }
 

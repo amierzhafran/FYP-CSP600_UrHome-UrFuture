@@ -9,16 +9,6 @@
 <p>A Malaysian property booking and custom bungalow (<code>Rumah Banglo Malaysia</code>) design web application.<br>
 Browse residential developments, book a unit online, follow your payment plan and design your own banglo in 2D and 3D.</p>
 
-<p>
-<img src="https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white" alt="PHP">
-<img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white" alt="MySQL">
-<img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
-<img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
-<img src="https://img.shields.io/badge/XAMPP-FB7A24?logo=xampp&logoColor=white" alt="XAMPP">
-<img src="https://img.shields.io/badge/Status-Working%20Prototype-660033" alt="Status: Working Prototype">
-<img src="https://img.shields.io/badge/UiTM-CSP600%20FYP-5B2C83" alt="UiTM CSP600 FYP">
-</p>
 
 </div>
 

@@ -8,7 +8,7 @@
  *
  * The app data is kept in APP_STATE as JSON, and every save also writes the normal tables
  * (ADMIN, BUYER, PROPERTIES, BOOKINGS, UNIT ...) so you can read them in phpMyAdmin.
- * If you edit ADMIN, BUYER, PROPERTIES, BOOKINGS, DESIGNER, CUSTOMIZATION, NOTIFICATION or SETTINGS
+ * If you edit ADMIN, BUYER, PROPERTIES, BOOKINGS, DESIGNER, CUSTOMIZATION or NOTIFICATION
  * in phpMyAdmin, the next page load picks the change up ("changes") and saves it into the app.
  * Passwords never leave the server: they are stored with password_hash().
  */
@@ -20,12 +20,11 @@ session_write_close();   // do not hold the session lock during the request
 const URH_WATCH = [
     'ADMIN' => 'adminID', 'BUYER' => 'buyerID', 'PROPERTIES' => 'propertyID', 'BOOKINGS' => 'bookingID',
     'DESIGNER' => 'designerID', 'CUSTOMIZATION' => 'customizationID', 'NOTIFICATION' => 'notificationID',
-    'SETTINGS' => 'settingKey',
 ];
 const URH_PASSWORD_COLS = ['adminPassword', 'designerPassword', 'buyerPassword'];
 /** Tables the app may write (everything in the schema). */
 const URH_TABLES = ['ADMIN', 'BUYER', 'PROPERTIES', 'BOOKINGS', 'PROPERTY_PRICE', 'BOOKING_DOCUMENT', 'DESIGNER',
-    'CUSTOMIZATION', 'SETTINGS', 'REVIEW_MESSAGE', 'DESIGN_REVISION', 'UNIT', 'OWNERSHIP_DOCUMENT', 'NOTIFICATION'];
+    'CUSTOMIZATION', 'REVIEW_MESSAGE', 'DESIGN_REVISION', 'UNIT', 'OWNERSHIP_DOCUMENT', 'NOTIFICATION'];
 
 try {
     $pdo = urh_pdo();
@@ -33,6 +32,10 @@ try {
 } catch (Throwable $e) {
     urh_json(['ok' => false, 'error' => 'not_installed', 'message' => 'The database is not set up yet. Open install.php first.'], 503);
 }
+
+/* The SETTINGS table was removed from the database design (it had no link to any other table).
+   The building cost rates now live only in the app data (APP_STATE) and on the admin Settings page. */
+try { $pdo->exec('DROP TABLE IF EXISTS `SETTINGS`'); } catch (Throwable $e) { }
 
 /** Column info of a table: name => ['type' => 'decimal', 'null' => bool]. */
 function urh_columns(PDO $pdo, $table)

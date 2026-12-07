@@ -192,20 +192,6 @@
       ]
     },
     {
-      name: "SETTINGS", store: null, key: "settingKey", inErd: false, icon: "fas fa-sliders",
-      desc: "Site-wide settings set by the Head Admin, e.g. the building cost rate per sq ft used for automatic estimates (stored in the SETTINGS object in the mock data).",
-      rows: function (db) {
-        var st = db.SETTINGS || {};
-        var info = { build_rate_min: "Lowest building cost rate (RM per sq ft)", build_rate_max: "Highest building cost rate (RM per sq ft)" };
-        return Object.keys(info).filter(function (k) { return st[k] !== undefined; }).map(function (k) { return { settingKey: k, settingValue: String(st[k]), settingDesc: info[k] }; });
-      },
-      columns: [
-        { name: "settingKey",   type: "VARCHAR(50)",  key: "PK", nullable: false, desc: "Setting name, e.g. build_rate_min" },
-        { name: "settingValue", type: "VARCHAR(255)", nullable: false, desc: "Setting value" },
-        { name: "settingDesc",  type: "VARCHAR(255)", nullable: true,  desc: "What the setting does" }
-      ]
-    },
-    {
       name: "REVIEW_MESSAGE", store: null, key: "messageID", inErd: false, icon: "fas fa-comments",
       desc: "Proposed extension: feedback thread between the designer and the buyer (stored inside CUSTOMIZATION.feedback in the mock data).",
       rows: function (db) {

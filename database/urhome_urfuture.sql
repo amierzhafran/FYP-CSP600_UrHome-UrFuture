@@ -10,7 +10,6 @@ DROP TABLE IF EXISTS `OWNERSHIP_DOCUMENT`;
 DROP TABLE IF EXISTS `UNIT`;
 DROP TABLE IF EXISTS `DESIGN_REVISION`;
 DROP TABLE IF EXISTS `REVIEW_MESSAGE`;
-DROP TABLE IF EXISTS `SETTINGS`;
 DROP TABLE IF EXISTS `CUSTOMIZATION`;
 DROP TABLE IF EXISTS `DESIGNER`;
 DROP TABLE IF EXISTS `BOOKING_DOCUMENT`;
@@ -173,13 +172,6 @@ CREATE TABLE `CUSTOMIZATION` (
   CONSTRAINT `fk_customization_propertyID` FOREIGN KEY (`propertyID`) REFERENCES `PROPERTIES` (`propertyID`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `fk_customization_bookingID` FOREIGN KEY (`bookingID`) REFERENCES `BOOKINGS` (`bookingID`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `fk_customization_designerID` FOREIGN KEY (`designerID`) REFERENCES `DESIGNER` (`designerID`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `SETTINGS` (
-  `settingKey` VARCHAR(50) NOT NULL,
-  `settingValue` VARCHAR(255) NOT NULL,
-  `settingDesc` VARCHAR(255) NULL,
-  PRIMARY KEY (`settingKey`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `REVIEW_MESSAGE` (
@@ -636,10 +628,6 @@ INSERT INTO `DESIGNER` (`designerID`, `designerName`, `designerEmail`, `designer
   ('DS003', 'Danielle Marsh', 'danielle@urhome.my', '', '019-332 4410', 'Interior|Landscape', 'Verified');
 
 -- No rows in CUSTOMIZATION
-
-INSERT INTO `SETTINGS` (`settingKey`, `settingValue`, `settingDesc`) VALUES
-  ('build_rate_min', '180', 'Lowest building cost rate (RM per sq ft)'),
-  ('build_rate_max', '250', 'Highest building cost rate (RM per sq ft)');
 
 -- No rows in REVIEW_MESSAGE
 

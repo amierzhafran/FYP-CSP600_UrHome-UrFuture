@@ -9114,3 +9114,46 @@ body.myra-park-page .ara-plan-arrow:hover { background: rgba(255, 255, 255, 0.6)
   body.myra-park-page .ara-plan-viewer { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 4px; }
   body.myra-park-page .ara-plan-arrow { width: 36px; height: 36px; font-size: 1.25rem; }
 }
+
+
+/* ==========================================================================
+   RESPONSIVE FIXES: iPhone 13 and newer (390-430 px) and iPad (768-1180 px)
+   ========================================================================== */
+/* Home banner: every slide is exactly one screen wide (long text no longer stretches it) */
+.slides-wrapper > .slide { flex: 0 0 100%; width: 100%; max-width: 100%; }
+
+@media (max-width: 1023px) {
+  .home-page .slide-content-container { justify-content: center; }
+  .home-page .glass-card { width: 100%; max-width: 560px; min-height: 0; }
+  .home-page .action-wrap { margin-top: 12px; }
+  /* arrows under the card instead of on top of it */
+  .home-page .slider-controls { top: auto; bottom: 26px; justify-content: center; gap: 16px; padding: 0; }
+}
+@media (max-width: 600px) {
+  .home-page .glass-card { padding: 24px 22px 22px; }
+  .home-page .brand-logo-wrap, .home-page .property-logo-img { height: 88px; }
+  .home-page .slide-title { font-size: 21px; }
+  .home-page .slide-desc { font-size: 13px; }
+}
+
+/* Shared footer: one centred column on tablets and phones */
+@media (max-width: 1023px) {
+  .footer.site-footer { min-height: 0; }
+  .site-footer .footer-main { grid-template-columns: 1fr; justify-items: center; gap: 18px; min-height: 0; padding: 28px 20px; }
+  .site-footer .footer-brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .site-footer .footer-center { width: 100%; }
+  .site-footer .policy-container, .site-footer .policy-links { width: 100%; justify-content: center; text-align: center; }
+  .site-footer .policy-links { flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 400px) {
+  .site-footer .footer-socials { gap: 10px; }
+}
+
+/* Property pages (Rumah Idaman section): stack the two halves on tablets so nothing is cut off */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .ez_container_left.col-md-6, .blue_bg.col-md-6 { flex: 0 0 100%; max-width: 100%; width: 100%; }
+  .blue_bg .row > .col-md-2 { flex: 0 0 33.333%; max-width: 33.333%; padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  .blue_bg .row > .col-md-2 img { height: 110px !important; width: auto; }
+}
+/* Section titles: the yellow line sits right under its heading */
+.title_02 + span { display: block; }

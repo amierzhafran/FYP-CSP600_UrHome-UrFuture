@@ -479,3 +479,10 @@ kbd{display:inline-block;min-width:1.6em;padding:.1em .45em;border:1px solid var
   .fl-home .site-header .header-row>.btn-primary{display:none} /* the same button is right below in the hero */
   .fl-home .site-header .header-row{gap:.5rem}
 }
+
+
+/* Floorly header on tablets: hide the section links so the buttons fit on one line */
+@media (max-width: 1023px) {
+  .fl-home .site-nav { display: none; }
+}
+.site-header .header-row > .btn-primary, .site-header .urh-back, .site-header .urh-user { white-space: nowrap; }

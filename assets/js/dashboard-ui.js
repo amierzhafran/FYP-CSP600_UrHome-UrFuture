@@ -294,8 +294,9 @@
       if (side) side.remove();
       var logo = U("assets/logo/LOGO LATEST.png");
       var wa = "https://wa.me/60108676714?text=Hi%21%20I%27d%20like%20to%20inquire%20about%20a%20property%20on%20UrHome%20UrFuture.";
-      var socials = [["https://www.instagram.com/ame_zafre/", "fab fa-instagram", "Instagram"], ["https://www.facebook.com/amierzhafran", "fab fa-facebook-f", "Facebook"],
-        ["https://x.com/amier_zhafran", "fab fa-x-twitter", "X (Twitter)"], [wa, "fab fa-whatsapp", "WhatsApp"]];
+      var socials = [[wa, "fab fa-whatsapp", "WhatsApp"], ["https://www.facebook.com/amierzhafran", "fab fa-facebook-f", "Facebook"],
+        ["https://x.com/amier_zhafran", "fab fa-x-twitter", "X (Twitter)"], ["https://www.instagram.com/ame_zafre/", "fab fa-instagram", "Instagram"],
+        ["https://www.tiktok.com/@amierzhafran", "fab fa-tiktok", "TikTok"]];
       var soc = function (cls) { return socials.map(function (x) { return '<a href="' + x[0] + '" target="_blank" rel="noopener noreferrer"' + (cls ? ' class="' + cls + '"' : "") + ' aria-label="' + x[2] + '"><i class="' + x[1] + '"></i></a>'; }).join(""); };
 
       // 1. Website header (same as the public pages; the login buttons become Bell / Make a Booking / My Account)
